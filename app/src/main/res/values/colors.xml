@@ -1,0 +1,10 @@
+<resources>
+    <color name="bg_primary">#121214</color>
+    <color name="bg_surface">#1E1E22</color>
+    <color name="stroke_subtle">#2E2E35</color>
+    <color name="text_primary">#F2F2F5</color>
+    <color name="text_secondary">#A0A0AC</color>
+    <color name="accent">#4C8BF5</color>
+    <color name="status_ok">#34C759</color>
+    <color name="status_wait">#A0A0AC</color>
+</resources>

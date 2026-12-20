@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">VoiceShift</string>
+    <string name="xposed_description">Real-time microphone pitch and voice effect processor for Discord calls.</string>
+    <string name="status_active">Hook active</string>
+    <string name="status_waiting">Waiting for Discord</string>
+    <string name="master_label">Voice processing</string>
+    <string name="preset_label">Preset</string>
+    <string name="pitch_label">Pitch shift</string>
+    <string name="formant_label">Formant tilt</string>
+    <string name="guide_title">LSPatch Setup Guide</string>
+    <string name="guide_body">1. Install this module APK on your phone.\n2. Open LSPatch and choose Manage -> Patch.\n3. Select Discord (com.discord) and choose Embedded mode.\n4. Enable VoiceShift under the embedded modules list.\n5. Install the patched Discord APK and join a voice call.\n6. Changes here apply live within ~0.5s without restarting Discord.</string>
+</resources>
