@@ -105,7 +105,8 @@ object TargetScanner {
                         candidates.add(name)
                         continue
                     }
-                    inspectClass(classLoader, name, versionCode)?.let { match ->
+                    val match = inspectClass(classLoader, name, versionCode)
+                    if (match != null) {
                         preferred = match
                         break
                     }
