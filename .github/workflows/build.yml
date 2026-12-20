@@ -35,9 +35,6 @@ jobs:
           restore-keys: |
             gradle-${{ runner.os }}-
 
-      - name: Set up Android SDK & NDK
-        uses: android-actions/setup-android@v3
-
       - name: Cache Android NDK
         id: cache-ndk
         uses: actions/cache@v4
@@ -47,11 +44,16 @@ jobs:
 
       - name: Install NDK and CMake
         run: |
-          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          SDKMANAGER=$(ls -d "$SDK_ROOT"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -n 1)
+          echo "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
           if [ "${{ steps.cache-ndk.outputs.cache-hit }}" != "true" ]; then
-            sdkmanager "ndk;26.1.10909125"
+            "$SDKMANAGER" "ndk;26.1.10909125"
           fi
-          sdkmanager "cmake;3.22.1" "platforms;android-34" "build-tools;34.0.0"
+          "$SDKMANAGER" "cmake;3.22.1" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Fetch SoundTouch source
         run: |
